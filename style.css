@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Overpass:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Young+Serif&display=swap');
+:root{
+    /* colors */
+    /* Primary */
+    --Blue-500: hsl(215, 51%, 70%);
+    --Cyan-400-light:hsl(178,100%,50%,0.4);
+    --Cyan-400: hsl(178, 100%, 50%);
+    /* Neutral */
+    --Blue-950 : hsl(217, 54%, 11%); /* (main BG) */
+    --Blue-900 : hsl(216, 50%, 16%); /* (card BG) */
+    --Blue-800: hsl(215, 32%, 27%); /* (line) */
+    --White: hsl(0, 0%, 100%);
+    /* font-weight: 300,400,700 */
+}
+*{
+    padding: 0%;
+    margin: 0%;
+    box-sizing: border-box;
+    font-family: "Outfit", sans-serif;
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: var(--Blue-950);
+}
+.container{
+    width: clamp(18em,90%,23em);
+    height: clamp(30em,70%,40em);
+    padding: 1em;
+    background-color: var(--Blue-900);
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+.image{
+    width: 100%;
+    height: max(40%,18em);
+    position: relative;
+    cursor: pointer;
+}
+.image::after{
+    position: absolute;
+    content: "";
+    min-width: 0%;
+    min-height: 0%;
+    bottom: 0;
+    right: 0;
+    opacity: 0.4;
+    background-color: var(--Cyan-400-light);
+    background-image: url(./images/icon-view.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: all 0.8s linear;
+    
+}
+.image:hover::after{
+    min-width: 100%;
+    min-height: 100%;
+    opacity: 1;
+}
+.image img{
+    width: inherit;
+    height: 100%;
+    border-radius: 25px;
+}
+.title {
+    color: var(--White);
+    font-weight: 700;
+    font-size: clamp(1.5em,2vw,1.6em);
+    cursor: pointer;
+}
+.title:hover{
+    color: var(--Cyan-400);
+}
+.disciption{
+    color: var(--Blue-500);
+    font-weight: 300;
+}
+.stats{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 1em;
+}
+.stats li:nth-child(1){
+    color: var(--Cyan-400);
+    list-style-image: url('./images/icon-ethereum.svg');
+}
+.stats li:nth-child(2){
+    color: var(--Blue-500);
+    list-style-image: url('./images/icon-clock.svg');
+}
+.creator{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1em;
+}
+.avatar{
+    width:  3em;
+    height: 3em;
+}
+.avatar img{
+    width: inherit;
+    height: inherit;
+}
+.creator p{
+    color: var(--Blue-500);
+    font-weight: 400;
+    font-size: clamp(1em,2vw,1.1em);
+}
+.creator p span{
+    color: var(--White);
+    cursor: pointer;
+}
+.creator p span:hover{
+    color: var(--Cyan-400);
+}
+@media screen and (min-width:28em){
+    .container{
+    width: clamp(18em,90%,20em);
+    height: clamp(35em,70%,40em);
+    }
+    .image{
+    height: max(auto,12em);
+    }
+}
